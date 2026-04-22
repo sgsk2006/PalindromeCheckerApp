@@ -1,0 +1,63 @@
+import java.util.Scanner;
+import java.util.Stack;
+import java.util.Deque;
+import java.util.LinkedList;
+
+public class UseCase13PalindromeCheckerApp {
+
+    public static boolean stackMethod(String str) {
+        Stack<Character> stack = new Stack<>();
+        for(int i = 0; i < str.length(); i++) {
+            stack.push(str.charAt(i));
+        }
+        for(int i = 0; i < str.length(); i++) {
+            if(str.charAt(i) != stack.pop()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static boolean dequeMethod(String str) {
+        Deque<Character> deque = new LinkedList<>();
+        for(int i = 0; i < str.length(); i++) {
+            deque.addLast(str.charAt(i));
+        }
+        while(deque.size() > 1) {
+            if(deque.removeFirst() != deque.removeLast()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static boolean reverseMethod(String str) {
+        String rev = "";
+        for(int i = str.length() - 1; i >= 0; i--) {
+            rev = rev + str.charAt(i);
+        }
+        return str.equals(rev);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String str = sc.nextLine();
+
+        long start, end;
+
+        start = System.nanoTime();
+        boolean r1 = reverseMethod(str);
+        end = System.nanoTime();
+        System.out.println("Reverse Method: " + r1 + " Time: " + (end - start));
+
+        start = System.nanoTime();
+        boolean r2 = stackMethod(str);
+        end = System.nanoTime();
+        System.out.println("Stack Method: " + r2 + " Time: " + (end - start));
+
+        start = System.nanoTime();
+        boolean r3 = dequeMethod(str);
+        end = System.nanoTime();
+        System.out.println("Deque Method: " + r3 + " Time: " + (end - start));
+    }
+}

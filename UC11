@@ -1,0 +1,26 @@
+import java.util.Scanner;
+
+class PalindromeChecker {
+    public boolean checkPalindrome(String str) {
+        String rev = "";
+        for(int i = str.length() - 1; i >= 0; i--) {
+            rev = rev + str.charAt(i);
+        }
+        return str.equals(rev);
+    }
+}
+
+public class UseCase11PalindromeCheckerApp {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String str = sc.nextLine();
+
+        PalindromeChecker pc = new PalindromeChecker();
+
+        if(pc.checkPalindrome(str)) {
+            System.out.println("Palindrome");
+        } else {
+            System.out.println("Not Palindrome");
+        }
+    }
+}
